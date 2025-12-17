@@ -1,0 +1,361 @@
+/*
+** EPITECH PROJECT, 2025
+** AREA
+** File description:
+** colorModes.css - Variables de couleurs pour chaque mode daltonien
+*/
+
+/* === MODE NORMAL (par défaut) === */
+:root,
+[data-color-mode="normal"] {
+  /* Variables de base */
+  --primary-light: #D7CCC8;
+  --primary-medium: #A1887F;
+  --primary-dark: #5D4037;
+  --accent-color: #8D6E63;
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  
+  /* Services colors */
+  --color-spotify: #1DB954;
+  --color-gmail: #EA4335;
+  --color-discord: #5865F2;
+  --color-notion: #000000;
+  --color-github: #181717;
+  --color-youtube: #FF0000;
+  
+  /* Status colors */
+  --color-success: #4caf50;
+  --color-success-bg: rgba(76, 175, 80, 0.15);
+  --color-success-border: rgba(76, 175, 80, 0.3);
+  --color-success-text: #2e7d32;
+  
+  --color-error: #ff6b6b;
+  --color-error-bg: rgba(255, 107, 107, 0.15);
+  --color-error-border: #ff6b6b;
+  --color-error-text: #b71c1c;
+  
+  --color-info: #2196F3;
+  --color-warning: #ff9800;
+  
+  /* Gradient buttons */
+  --gradient-primary: linear-gradient(135deg, #a166ea, #764ba2);
+  --gradient-success: linear-gradient(135deg, #4caf50, #45a049);
+  --gradient-danger: linear-gradient(135deg, #ff6b6b, #ee5a52);
+}
+
+.ion-page {
+  justify-content: normal;
+}
+
+/* === PROTANOPIA (Rouge-aveugle) === */
+[data-color-mode="protanopia"] {
+  /* Variables de base adaptées */
+  --primary-light: #E3D5A7;
+  --primary-medium: #B8A082;
+  --primary-dark: #7D7D00;
+  --accent-color: #A08B5B;
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+
+  /* Services colors - remplacer le rouge par du jaune/bleu */
+  --color-spotify: #C9A227;
+  --color-gmail: #7D7D00;
+  --color-discord: #0070C0;
+  --color-notion: #000000;
+  --color-github: #181717;
+  --color-youtube: #D4A017;
+
+  /* Status colors */
+  --color-success: #0088CC;
+  --color-success-bg: rgba(0, 136, 204, 0.15);
+  --color-success-border: rgba(0, 136, 204, 0.3);
+  --color-success-text: #006699;
+  
+  --color-error: #D4A017;
+  --color-error-bg: rgba(212, 160, 23, 0.15);
+  --color-error-border: #D4A017;
+  --color-error-text: #8B6914;
+  
+  --color-info: #0070C0;
+  --color-warning: #C9A227;
+  
+  /* Gradient buttons */
+  --gradient-primary: linear-gradient(135deg, #0070C0, #005A9C);
+  --gradient-success: linear-gradient(135deg, #0088CC, #0077B3);
+  --gradient-danger: linear-gradient(135deg, #D4A017, #B8860B);
+}
+
+/* === DEUTERANOPIA (Vert-aveugle) === */
+[data-color-mode="deuteranopia"] {
+  /* Variables de base adaptées */
+  --primary-light: #F2E3A3;
+  --primary-medium: #C4A373;
+  --primary-dark: #B37700;
+  --accent-color: #D49C3C;
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  
+  /* Services colors - remplacer le vert par du bleu/orange */
+  --color-spotify: #E5B000;
+  --color-gmail: #B37700;
+  --color-discord: #0080FF;
+  --color-notion: #000000;
+  --color-github: #181717;
+  --color-youtube: #FF6600;
+  
+  /* Status colors */
+  --color-success: #0080FF;
+  --color-success-bg: rgba(0, 128, 255, 0.15);
+  --color-success-border: rgba(0, 128, 255, 0.3);
+  --color-success-text: #0066CC;
+  
+  --color-error: #FF6600;
+  --color-error-bg: rgba(255, 102, 0, 0.15);
+  --color-error-border: #FF6600;
+  --color-error-text: #CC5200;
+  
+  --color-info: #0080FF;
+  --color-warning: #E5B000;
+  
+  /* Gradient buttons */
+  --gradient-primary: linear-gradient(135deg, #0080FF, #0066CC);
+  --gradient-success: linear-gradient(135deg, #0080FF, #0070E0);
+  --gradient-danger: linear-gradient(135deg, #FF6600, #E55A00);
+}
+
+/* === TRITANOPIA (Bleu-aveugle) === */
+[data-color-mode="tritanopia"] {
+  /* Variables de base adaptées */
+  --primary-light: #FFE6F2;
+  --primary-medium: #FF99CC;
+  --primary-dark: #FF0080;
+  --accent-color: #FF4DA6;
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  
+  /* Services colors - remplacer le bleu par du vert/rose */
+  --color-spotify: #00D9A3;
+  --color-gmail: #FF5757;
+  --color-discord: #FF0080;
+  --color-notion: #1A1A1A;
+  --color-github: #2D2D2D;
+  --color-youtube: #FF1744;
+  
+  /* Status colors */
+  --color-success: #00D9A3;
+  --color-success-bg: rgba(0, 217, 163, 0.15);
+  --color-success-border: rgba(0, 217, 163, 0.3);
+  --color-success-text: #00A87E;
+  
+  --color-error: #FF5757;
+  --color-error-bg: rgba(255, 87, 87, 0.15);
+  --color-error-border: #FF5757;
+  --color-error-text: #CC4545;
+  
+  --color-info: #00D9A3;
+  --color-warning: #FFB300;
+  
+  /* Gradient buttons */
+  --gradient-primary: linear-gradient(135deg, #FF0080, #CC0066);
+  --gradient-success: linear-gradient(135deg, #00D9A3, #00BF8F);
+  --gradient-danger: linear-gradient(135deg, #FF5757, #FF3333);
+}
+
+/* === HIGH CONTRAST (Contraste élevé) === */
+[data-color-mode="contrast"] {
+  /* Variables de base en contraste élevé */
+  --primary-light: #E0E0E0;
+  --primary-medium: #4A4A4A;
+  --primary-dark: #000000;
+  --accent-color: #666666;
+  --white: #FFFFFF;
+  --light-gray: #F0F0F0;
+  
+  /* Services colors - Noir/Blanc/Jaune */
+  --color-spotify: #FFFF00;
+  --color-gmail: #FFFFFF;
+  --color-discord: #FFFF00;
+  --color-notion: #000000;
+  --color-github: #FFFFFF;
+  --color-youtube: #FFFF00;
+  
+  /* Status colors */
+  --color-success: #00FF00;
+  --color-success-bg: rgba(0, 255, 0, 0.2);
+  --color-success-border: #00FF00;
+  --color-success-text: #00CC00;
+  
+  --color-error: #FF0000;
+  --color-error-bg: rgba(255, 0, 0, 0.2);
+  --color-error-border: #FF0000;
+  --color-error-text: #CC0000;
+  
+  --color-info: #0000FF;
+  --color-warning: #FFFF00;
+  
+  /* Gradient buttons - Pas de gradient en mode contraste */
+  --gradient-primary: #000000;
+  --gradient-success: #00FF00;
+  --gradient-danger: #FF0000;
+}
+
+/* === Appliquer les couleurs aux boutons de services === */
+.btn-service-connect {
+  background: var(--gradient-primary) !important;
+}
+
+.badge-connected {
+  background: var(--color-success-bg) !important;
+  color: var(--color-success-text) !important;
+  border-color: var(--color-success-border) !important;
+}
+
+.error-alert {
+  background: var(--color-error-bg) !important;
+  border-color: var(--color-error-border) !important;
+  color: var(--color-error-text) !important;
+}
+
+.success-alert {
+  background: var(--color-success-bg) !important;
+  border-color: var(--color-success-border) !important;
+  color: var(--color-success-text) !important;
+}
+
+/* === Mode High Contrast - Ajustements spéciaux === */
+[data-color-mode="contrast"] .service-card {
+  border: 3px solid #000000 !important;
+  background: #FFFFFF !important;
+}
+
+[data-color-mode="contrast"] .btn-service-connect {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+
+[data-color-mode="contrast"] .btn-service-disconnect {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+}
+
+[data-color-mode="contrast"] .service-logo {
+  filter: contrast(1.5) brightness(1.1);
+  border: 2px solid #000000;
+}
+
+[data-color-mode="contrast"] .accessibility-icon {
+  background: #000000 !important;
+  color: #FFFF00 !important;
+}
+
+[data-color-mode="contrast"] .color-mode-option.active {
+  border-color: #000000 !important;
+  background: #FFFF00 !important;
+}
+
+/* === Application globale des couleurs === */
+/* === Application globale des couleurs === */
+
+/* Protanopia */
+[data-color-mode="protanopia"] {
+  --primary-dark: #7D7D00 !important;
+  --primary-medium: #B8A082 !important;
+  --primary-light: #E3D5A7 !important;
+  --accent-color: #A08B5B !important;
+}
+
+[data-color-mode="protanopia"] .choose-title,
+[data-color-mode="protanopia"] .trigger-card,
+[data-color-mode="protanopia"] .trigger-card h3,
+[data-color-mode="protanopia"] .trigger-card p,
+[data-color-mode="protanopia"] .profile-title,
+[data-color-mode="protanopia"] .section-title,
+[data-color-mode="protanopia"] .service-name,
+[data-color-mode="protanopia"] .accessibility-title,
+[data-color-mode="protanopia"] .mode-name {
+  color: #7D7D00 !important;
+}
+
+[data-color-mode="protanopia"] .trigger-card,
+[data-color-mode="protanopia"] .service-card {
+  background: #FFFFFF !important;
+}
+
+/* Deuteranopia */
+[data-color-mode="deuteranopia"] {
+  --primary-dark: #B37700 !important;
+  --primary-medium: #C4A373 !important;
+  --primary-light: #F2E3A3 !important;
+  --accent-color: #D49C3C !important;
+}
+
+[data-color-mode="deuteranopia"] .choose-title,
+[data-color-mode="deuteranopia"] .trigger-card,
+[data-color-mode="deuteranopia"] .trigger-card h3,
+[data-color-mode="deuteranopia"] .trigger-card p,
+[data-color-mode="deuteranopia"] .profile-title,
+[data-color-mode="deuteranopia"] .section-title,
+[data-color-mode="deuteranopia"] .service-name,
+[data-color-mode="deuteranopia"] .accessibility-title,
+[data-color-mode="deuteranopia"] .mode-name {
+  color: #B37700 !important;
+}
+
+[data-color-mode="deuteranopia"] .trigger-card,
+[data-color-mode="deuteranopia"] .service-card {
+  background: #FFFFFF !important;
+}
+
+/* Tritanopia */
+[data-color-mode="tritanopia"] {
+  --primary-dark: #FF0080 !important;
+  --primary-medium: #FF99CC !important;
+  --primary-light: #FFE6F2 !important;
+  --accent-color: #FF4DA6 !important;
+}
+
+[data-color-mode="tritanopia"] .choose-title,
+[data-color-mode="tritanopia"] .trigger-card,
+[data-color-mode="tritanopia"] .trigger-card h3,
+[data-color-mode="tritanopia"] .trigger-card p,
+[data-color-mode="tritanopia"] .profile-title,
+[data-color-mode="tritanopia"] .section-title,
+[data-color-mode="tritanopia"] .service-name,
+[data-color-mode="tritanopia"] .accessibility-title,
+[data-color-mode="tritanopia"] .mode-name {
+  color: #FF0080 !important;
+}
+
+[data-color-mode="tritanopia"] .trigger-card,
+[data-color-mode="tritanopia"] .service-card {
+  background: #FFFFFF !important;
+}
+
+/* High Contrast */
+[data-color-mode="contrast"] {
+  --primary-dark: #000000 !important;
+  --primary-medium: #4A4A4A !important;
+  --primary-light: #E0E0E0 !important;
+  --accent-color: #666666 !important;
+}
+
+[data-color-mode="contrast"] .choose-title,
+[data-color-mode="contrast"] .trigger-card,
+[data-color-mode="contrast"] .trigger-card h3,
+[data-color-mode="contrast"] .trigger-card p,
+[data-color-mode="contrast"] .profile-title,
+[data-color-mode="contrast"] .section-title,
+[data-color-mode="contrast"] .service-name,
+[data-color-mode="contrast"] .accessibility-title,
+[data-color-mode="contrast"] .mode-name {
+  color: #000000 !important;
+}
+
+[data-color-mode="contrast"] .trigger-card,
+[data-color-mode="contrast"] .service-card {
+  background: #FFFFFF !important;
+  border: 3px solid #000000 !important;
+}

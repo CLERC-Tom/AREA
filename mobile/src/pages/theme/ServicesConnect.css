@@ -1,0 +1,146 @@
+/*
+** EPITECH PROJECT, 2025
+** AREA
+** File description:
+** ServicesConnect.css
+*/
+
+:root {
+  --primary-light: #D7CCC8;
+  --primary-medium: #A1887F;
+  --primary-dark: #5D4037;
+  --accent-color: #8D6E63;
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+}
+
+.connect-service-page {
+  padding: 40px 20px;
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.service-info {
+  margin-bottom: 40px;
+}
+
+.service-logo-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+  display: block;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.service-info h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary-dark);
+  margin: 20px 0 12px 0;
+}
+
+.service-description {
+  color: var(--accent-color);
+  font-size: 1.1rem;
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.error-message {
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 20px 0;
+  color: #c33;
+}
+
+.connect-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn-connect {
+  --background: var(--primary-dark);
+  --color: var(--white);
+  --border-radius: 25px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  height: 50px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-connect:hover:not([disabled]) {
+  --background: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.btn-connect[disabled] {
+  --background: var(--primary-light);
+  --color: var(--primary-medium);
+}
+
+.btn-back {
+  --color: var(--primary-dark);
+  --border-color: var(--primary-medium);
+  --border-radius: 25px;
+  height: 45px;
+  font-weight: 500;
+}
+
+.btn-back:hover {
+  --background: var(--primary-light);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .connect-service-page {
+    padding: 20px 15px;
+  }
+  
+  .service-logo-large {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .service-info h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Anciens styles pour rétrocompatibilité */
+.page-wrapper {
+  background: var(--light-gray);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.connect-card {
+  background: var(--white);
+  border: 2px solid var(--primary-medium);
+  border-radius: 15px;
+  padding: 20px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 15px rgba(93, 64, 55, 0.1);
+  text-align: center;
+}
+
+.connect-card h2 {
+  color: var(--accent-color);
+  margin-bottom: 16px;
+}
+
+.connect-card button {
+  margin-top: 20px;
+}

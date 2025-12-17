@@ -1,0 +1,54 @@
+/* Toggle Component Styles */
+.toggle-container {
+  display: flex;
+  cursor: pointer;
+  user-select: none;
+  align-items: center;
+}
+
+.toggle-wrapper {
+  position: relative;
+  width: 56px;
+  height: 32px;
+}
+
+.toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.toggle-background {
+  display: block;
+  height: 32px;
+  width: 56px;
+  border-radius: 9999px;
+  background-color: #E5E7EB;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-background.toggle-checked {
+  background-color: #667eea;
+}
+
+.toggle-dot {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  height: 24px;
+  width: 24px;
+  border-radius: 9999px;
+  background-color: white;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-dot.toggle-dot-checked {
+  transform: translateX(24px);
+}

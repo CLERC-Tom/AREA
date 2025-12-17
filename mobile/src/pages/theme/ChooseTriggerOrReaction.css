@@ -1,0 +1,101 @@
+.choose-title {
+  color: var(--primary-dark);
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.trigger-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.trigger-card {
+  background: var(--white);
+  color: var(--primary-dark);
+  width: 80%;
+  max-width: 500px;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(93, 64, 55, 0.2);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.trigger-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--primary-dark);
+}
+
+.trigger-card p {
+  font-size: 0.95rem;
+  color: var(--primary-dark); /* ✅ description visible */
+  margin-bottom: 12px;
+}
+
+.trigger-card:hover {
+  transform: translateY(-5px);
+}
+
+/* === Modes daltoniens spécifiques === */
+[data-color-mode="protanopia"] .choose-title {
+  color: #7D7D00 !important;
+}
+
+[data-color-mode="protanopia"] .trigger-card {
+  background: #FFFFFF !important;
+  color: #7D7D00 !important;
+}
+
+[data-color-mode="protanopia"] .trigger-card h3,
+[data-color-mode="protanopia"] .trigger-card p {
+  color: #7D7D00 !important;
+}
+
+[data-color-mode="deuteranopia"] .choose-title {
+  color: #B37700 !important;
+}
+
+[data-color-mode="deuteranopia"] .trigger-card {
+  background: #FFFFFF !important;
+  color: #B37700 !important;
+}
+
+[data-color-mode="deuteranopia"] .trigger-card h3,
+[data-color-mode="deuteranopia"] .trigger-card p {
+  color: #B37700 !important;
+}
+
+[data-color-mode="tritanopia"] .choose-title {
+  color: #FF0080 !important;
+}
+
+[data-color-mode="tritanopia"] .trigger-card {
+  background: #FFFFFF !important;
+  color: #FF0080 !important;
+}
+
+[data-color-mode="tritanopia"] .trigger-card h3,
+[data-color-mode="tritanopia"] .trigger-card p {
+  color: #FF0080 !important;
+}
+
+[data-color-mode="contrast"] .choose-title {
+  color: #000000 !important;
+}
+
+[data-color-mode="contrast"] .trigger-card {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+}
+
+[data-color-mode="contrast"] .trigger-card h3,
+[data-color-mode="contrast"] .trigger-card p {
+  color: #000000 !important;
+}

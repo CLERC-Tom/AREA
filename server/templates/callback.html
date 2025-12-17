@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Authentification en cours...</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f6f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 90%;
+            margin: 50px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            width: 150px;
+        }
+
+        h2 {
+            color: #3e2723;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #5d3a29;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="https://avatars.githubusercontent.com/oa/3173681?s=140&u=6c5367b6234c305308b21772c1388c685dc523fd&v=4"
+            alt="Moktarea Logo" class="logo">
+
+        <h2>Connexion en cours...</h2>
+        <p>Traitement des tokens GitHub, merci de patienter.</p>
+
+        <div class="loader"></div>
+
+        <div class="footer">
+            <p>Moktarea — Connect, Automate, React</p>
+        </div>
+    </div>
+    <script>
+        const hash = window.location.hash.substring(1);
+        const params = new URLSearchParams(hash);
+        const frontendUrl = "{{ frontend_url }}";
+
+        const accessToken = params.get('access_token');
+        const refreshToken = params.get('refresh_token');
+
+        if (accessToken) {
+            fetch('/auth/session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    access_token: accessToken,
+                    refresh_token: refreshToken
+                })
+            }).then(res => {
+                if (res.redirected) {
+                    window.location.href = res.url;
+                } else {
+                    // sécurité si pas de redirect
+                    window.location.href = `${frontendUrl}/?github_error=1`;
+                }
+            }).catch(err => {
+                console.error("❌ Erreur JS:", err);
+                window.location.href = `${frontendUrl}/?github_error=1`;
+            });
+        } else {
+            window.location.href = `${frontendUrl}/?github_error=1`;
+        }
+    </script>
+</body>
+
+</html>

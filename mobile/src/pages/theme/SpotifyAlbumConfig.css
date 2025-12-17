@@ -1,0 +1,138 @@
+/*
+** EPITECH PROJECT, 2025
+** AREA
+** File description:
+** SpotifyAlbumConfig.css
+*/
+
+/* Utilise les variables et styles globaux de variable.css */
+@import './variable.css';
+
+.spotify-config-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.config-info-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(93, 64, 55, 0.1);
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.info-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.info-content {
+  flex: 1;
+}
+
+.info-content h3 {
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.info-content p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.example-text {
+  margin-top: 12px;
+  padding: 10px;
+  background: rgba(93, 64, 55, 0.05);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.example-text strong {
+  color: var(--primary-color);
+}
+
+.form-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(93, 64, 55, 0.1);
+}
+
+.workflow-input {
+  --padding-start: 12px;
+  --padding-end: 12px;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.btn-primary {
+  --background: var(--primary-color);
+  --background-hover: var(--primary-hover);
+  --color: white;
+  --border-radius: 12px;
+  height: 48px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.3px;
+}
+
+.btn-secondary {
+  --border-color: var(--primary-color);
+  --color: var(--primary-color);
+  --border-radius: 12px;
+  height: 48px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.5;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .spotify-config-container {
+    padding: 0 15px;
+  }
+
+  .config-info-card {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .info-icon {
+    font-size: 1.5rem;
+  }
+
+  .info-content h3 {
+    font-size: 1rem;
+  }
+
+  .info-content p {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,317 @@
+/*
+** EPITECH PROJECT, 2025
+** AREA
+** File description:
+** YouTubeSubscriberConfig.css
+*/
+
+@import './variable.css';
+
+/* === Page Container === */
+.youtube-config-page {
+  padding: 32px 20px 140px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* === Card Container === */
+.youtube-config-card {
+  background: white;
+  border-radius: 24px;
+  padding: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: slideInUp 0.4s ease-out;
+}
+
+/* === Card Header === */
+.youtube-config-header {
+  background: linear-gradient(135deg, #f74242, #f51d1d);
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.youtube-config-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.youtube-config-title {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.youtube-icon {
+  font-size: 2rem;
+  animation: bounce 2s infinite;
+}
+
+/* === Card Body === */
+.youtube-config-body {
+  padding: 32px;
+}
+
+/* === Info Section === */
+.youtube-info-section {
+  background: rgba(133, 104, 104, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 32px;
+}
+
+.youtube-info-item {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+  line-height: 1.6;
+}
+
+.youtube-info-item:last-child {
+  margin-bottom: 0;
+}
+
+.youtube-info-label {
+  font-weight: 700;
+  color: #352c2c;
+  margin-right: 8px;
+}
+
+.youtube-info-value {
+  color: var(--primary-dark);
+}
+
+/* === Form Section === */
+.youtube-form {
+  margin-top: 24px;
+}
+
+.youtube-form-group {
+  margin-bottom: 24px;
+}
+
+.youtube-form-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+
+.youtube-form-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.youtube-form-input::placeholder {
+  color: rgba(93, 64, 55, 0.5);
+}
+
+/* === Helper Text === */
+.youtube-helper-text {
+  font-size: 0.85rem;
+  color: rgba(93, 64, 55, 0.7);
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.youtube-helper-icon {
+  font-size: 1rem;
+}
+
+/* === Action Buttons === */
+.youtube-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.youtube-btn {
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.youtube-btn-primary {
+  background: linear-gradient(135deg, #2b2323, #3d2e2e);
+  color: white;
+  box-shadow: 0 6px 20px rgba(70, 61, 61, 0.3);
+}
+
+.youtube-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4);
+}
+
+.youtube-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.youtube-btn-primary:disabled {
+  background: rgba(158, 158, 158, 0.3);
+  color: rgba(93, 64, 55, 0.5);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.youtube-btn-secondary {
+  background: transparent;
+  color: #ff0000;
+  border: 2px solid #ff0000;
+}
+
+.youtube-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.youtube-btn-secondary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.youtube-btn-secondary:disabled {
+  border-color: rgba(158, 158, 158, 0.3);
+  color: rgba(93, 64, 55, 0.5);
+  cursor: not-allowed;
+}
+
+.youtube-btn-loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.youtube-btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/* === Animations === */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(10px, 10px) rotate(5deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .youtube-config-page {
+    padding: 20px 15px 140px;
+  }
+
+  .youtube-config-header {
+    padding: 24px;
+  }
+
+  .youtube-config-title {
+    font-size: 1.5rem;
+  }
+
+  .youtube-config-body {
+    padding: 24px;
+  }
+
+  .youtube-info-section {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .youtube-config-page {
+    padding: 16px 10px 140px;
+  }
+
+  .youtube-config-header {
+    padding: 20px;
+  }
+
+  .youtube-config-title {
+    font-size: 1.3rem;
+    gap: 8px;
+  }
+
+  .youtube-icon {
+    font-size: 1.5rem;
+  }
+
+  .youtube-config-body {
+    padding: 20px;
+  }
+
+  .youtube-info-section {
+    padding: 14px;
+  }
+
+  .youtube-info-item {
+    font-size: 0.9rem;
+  }
+
+  .youtube-btn {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+  }
+}

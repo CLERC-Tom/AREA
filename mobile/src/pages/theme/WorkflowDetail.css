@@ -1,0 +1,401 @@
+.workflow-detail-container {
+  padding: 0;
+  min-height: 100vh;
+  --background: transparent !important;
+  background: transparent !important;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto; /* Permettre le scroll vertical */
+}
+
+/* Header avec retour */
+.detail-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: transparent;
+  backdrop-filter: none;
+  padding: 16px;
+  box-shadow: none;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.back-button {
+  --border-radius: 12px;
+  --background: transparent;
+  --color: #493838;
+  --box-shadow: none;
+  font-weight: 600;
+  font-size: 14px;
+  height: 44px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  border: none;
+  transition: all 0.3s ease;
+  min-width: auto;
+  margin-top: 30px;
+}
+
+.back-button:hover {
+  --background: #667eea;
+  --color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+/* États de chargement et d'erreur */
+.loading-container,
+.error-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  gap: 24px;
+  text-align: center;
+  padding: 40px;
+}
+
+.loading-container ion-spinner {
+  --color: white;
+  width: 48px;
+  height: 48px;
+}
+
+.loading-container p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.error-container h2 {
+  color: #ff6b6b;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.error-container p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Container principal */
+.workflow-content {
+  padding: 32px 20px 140px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* En-tête du workflow */
+.workflow-header {
+  text-align: center;
+  margin-bottom: 48px;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.workflow-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #3e2723;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.workflow-description {
+  font-size: 16px;
+  color: #5d4037;
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Flow chain moderne */
+.workflow-chain {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Ligne de connexion continue */
+.workflow-chain::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.3), 
+    rgba(255, 255, 255, 0.1), 
+    rgba(255, 255, 255, 0.3)
+  );
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.workflow-chain.no-connector::before {
+  display: none !important;
+}
+
+/* Éléments de la chaîne */
+.chain-item {
+  position: relative;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+.chain-item:nth-child(1) { animation-delay: 0.1s; }
+.chain-item:nth-child(2) { animation-delay: 0.2s; }
+.chain-item:nth-child(3) { animation-delay: 0.3s; }
+.chain-item:nth-child(4) { animation-delay: 0.4s; }
+.chain-item:nth-child(5) { animation-delay: 0.5s; }
+
+/* Badge de type (IF/THEN) */
+.chain-badge {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+  border: 3px solid white;
+}
+
+.chain-badge.then-badge {
+  background: linear-gradient(135deg, #4ecdc4, #44a08d);
+  box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+/* Cartes d'éléments */
+.chain-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 24px;
+  margin: 16px 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 5;
+}
+
+.chain-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.chain-card.empty-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px dashed rgba(161, 136, 127, 0.5);
+  color: #5d4037;
+  text-align: center;
+  padding: 32px 24px;
+}
+
+.empty-card p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Contenu des cartes de service */
+.service-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.service-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.service-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.service-header .service-name {
+  margin: 0;
+  flex: 1;
+}
+
+.service-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+
+.service-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+/* Affichage des métadonnées supplémentaires */
+.service-meta-extra {
+  color: #667eea;
+  font-size: 14px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.service-meta-extra strong {
+  color: #493838;
+  font-weight: 700;
+}
+
+.service-chip {
+  --background: linear-gradient(135deg, #667eea, #764ba2);
+  --color: white;
+  font-size: 12px;
+  font-weight: 600;
+  height: 28px;
+  border-radius: 14px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+/* Bouton de suppression de réaction */
+.delete-reaction-button {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  margin: 0;
+  height: 32px;
+  width: 32px;
+  --border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.delete-reaction-button:hover {
+  transform: scale(1.1);
+  --background: rgba(255, 107, 107, 0.1);
+}
+
+
+/* Bouton d'ajout moderne */
+.add-action-container {
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.add-action-button {
+  --background: linear-gradient(135deg, #667eea, #764ba2);
+  --color: white;
+  --border-radius: 25px;
+  height: 56px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  --box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  --padding-start: 24px;
+  --padding-end: 24px;
+  min-width: 200px;
+}
+
+.add-action-button:hover {
+  transform: translateY(-3px);
+  --box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+}
+
+.add-action-button:active {
+  transform: translateY(-1px);
+}
+
+/* Animation d'entrée */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .workflow-content {
+    padding: 24px 16px 140px;
+  }
+
+  .workflow-title {
+    font-size: 28px;
+  }
+
+  .chain-card {
+    padding: 20px;
+    margin: 12px 0;
+  }
+
+  .service-content {
+    gap: 16px;
+  }
+
+  .service-icon-container {
+    width: 50px;
+    height: 50px;
+  }
+
+  .service-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .service-name {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-header {
+    padding: 12px 16px;
+  }
+
+  .workflow-content {
+    padding: 20px 12px 140px;
+  }
+
+  .workflow-title {
+    font-size: 24px;
+  }
+
+  .chain-card {
+    padding: 16px;
+  }
+}

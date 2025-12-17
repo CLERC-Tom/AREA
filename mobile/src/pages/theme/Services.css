@@ -1,0 +1,156 @@
+/*
+** EPITECH PROJECT, 2025
+** AREA
+** File description:
+** Services.css
+*/
+
+:root {
+  --primary-light: #D7CCC8;
+  --primary-medium: #A1887F;
+  --primary-dark: #5D4037;
+  --accent-color: #8D6E63;
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+}
+
+.services-page {
+  background: var(--light-gray);
+  min-height: 100vh;
+  padding: clamp(px, 2vw, 32px);
+}
+
+.services-header {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: bold;
+  color: var(--primary-dark);
+  text-align: center;
+  margin-bottom: clamp(16px, 3vw, 32px);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(180px, 44vw, 260px), 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  max-width: clamp(320px, 92vw, 1040px);
+  margin: 0 auto;
+  justify-items: stretch;
+}
+
+.service-card {
+  background: var(--white);
+  border: 2px solid var(--primary-medium);
+  border-radius: clamp(10px, 2vw, 16px);
+  padding: clamp(12px, 2.2vw, 20px);
+  width: 100%;
+  min-height: clamp(128px, 22vw, 164px);
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(93, 64, 55, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(93, 64, 55, 0.15);
+  }
+}
+
+@media (hover: none) {
+  .service-card:active {
+    transform: scale(0.99);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card {
+    transition: none;
+  }
+}
+
+.service-logo {
+  width: clamp(40px, 6vw, 56px);
+  height: clamp(40px, 6vw, 56px);
+  border-radius: 12px;
+  object-fit: contain;
+  margin: 0 auto clamp(8px, 1.5vw, 12px);
+  display: block;
+}
+
+.service-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.service-avatar {
+  background-color: var(--primary-medium);
+  color: var(--white);
+  width: clamp(40px, 6vw, 52px);
+  height: clamp(40px, 6vw, 52px);
+  border-radius: 50%;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto clamp(8px, 1.5vw, 10px);
+}
+
+.service-name {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: var(--primary-dark);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+
+.service-card.loading {
+  opacity: 0.7;
+  cursor: wait;
+}
+.service-card.loading:hover {
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+  .service-card {
+    border-width: 1.5px;
+    min-height: 128px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-grid {
+    justify-items: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .service-card {
+    border-width: 1px;
+    min-height: 80px;
+    padding: 16px;
+    max-width: 140px;
+    text-align: center;
+  }
+
+  .service-name {
+    display: none;
+  }
+
+  .service-logo {
+    margin: 0 auto;
+  }
+
+  .service-card ion-card-content {
+    display: none;
+  }
+}

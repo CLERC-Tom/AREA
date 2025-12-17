@@ -1,0 +1,148 @@
+@import '../theme/variable.css';
+
+/* Login-specific styles */
+
+.login-content {
+  --background: #f8f9fa;
+}
+
+.login-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #e9ecef;
+  margin: 40px auto;
+}
+
+.login-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #fff;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+
+.signup-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+.signup-text {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.signup-link {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+.github-btn {
+  --background: #24292e !important;
+  --background-activated: #1b1f23 !important;
+  --color: #ffffff !important;
+  --border-radius: 8px !important;
+  --padding-start: 12px !important;
+  --padding-end: 12px !important;
+  --padding-top: 12px !important;
+  --padding-bottom: 12px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.github-btn:hover {
+  --background: #1b1f23 !important;
+}
+
+.github-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.github-btn .github-icon {
+  margin-right: 10px;
+}
+
+@media (max-width: 767px) {
+  .github-btn {
+    --padding-start: 10px !important;
+    --padding-end: 10px !important;
+    font-size: 15px;
+  }
+  .github-btn .github-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+  }
+  .signup-section {
+    margin-bottom: 18px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .github-btn {
+    --padding-start: 8px !important;
+    --padding-end: 8px !important;
+    font-size: 14px;
+  }
+  .github-btn .github-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+  }
+  .signup-section {
+    margin-bottom: 14px;
+    gap: 6px;
+  }
+}
+
+@media (min-width: 768px) {
+  .login-container {
+    margin-top: 80px;
+  }
+}

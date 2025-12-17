@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test API</title>
+    <style>
+        .info {
+            border: 1px solid black;
+            padding: 20px;
+            background-color: #f3f3f3;
+            margin: 10px;
+        }
+
+        button {
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Section Connexion Standard -->
+    <div>
+        <input type="text" id="email" placeholder="Email" value="leo@gmail.com"><br>
+        <input type="password" id="password" placeholder="Password" value="leo"><br>
+        <input type="text" id="full_name" placeholder="Name" value="Leo GREGORI"><br>
+        <button onclick="login()">Login</button>
+        <button onclick="signup()">Signup</button>
+        <br>
+        <button onclick="github()">Login with GitHub</button>
+        <br>
+        <button onclick="spotify()">Connect Spotify</button>
+        <button onclick="spotifyMe()">Spotify Me</button>
+        <button onclick="getCurrentlyPlaying()">What's playing?</button>
+        <button onclick="skipNext()">⏭️ Next Track</button>
+        <button onclick="disconnect()">Disconnect Spotify</button>
+        <br>
+        <button onclick="youtubeLogin()">Connect YouTube</button>
+        <button onclick="youtubeProfile()">YouTube Profile</button>
+        <button onclick="youtubeLogout()">Disconnect YouTube</button>
+        <br>
+        <button onclick="getWeather()">Weather</button>
+        <br>
+        <button onclick="connectTelegram()">Connect Telegram</button>
+        <br>
+        <button onclick="listAllWorkflows()">List Workflows</button>
+        <br>
+        <button onclick="createTimer()">Create Timer</button>
+        <br>
+        <button onclick="me()">Me</button>
+        <button onclick="test()">Test</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Modal pour cr\u00e9er un timer -->
+    <div id="timerModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div
+            style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border-radius:8px; min-width:300px;">
+            <h3>Create Timer</h3>
+            <label>Select Workflow:</label>
+            <select id="timerWorkflowSelect" style="width:100%; margin:10px 0; padding:5px;">
+                <option value="">Loading...</option>
+            </select>
+            <br>
+            <label>Hour (0-23):</label>
+            <input type="number" id="timerHour" min="0" max="23" placeholder="Hour"
+                style="width:100%; margin:10px 0; padding:5px;">
+            <br>
+            <label>Minute (0-59):</label>
+            <input type="number" id="timerMinute" min="0" max="59" placeholder="Minute"
+                style="width:100%; margin:10px 0; padding:5px;">
+            <br>
+            <button onclick="submitTimer()">Create</button>
+            <button onclick="closeTimerModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Modal pour Telegram -->
+    <div id="telegramModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div
+            style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border-radius:8px; min-width:300px;">
+            <h3>Connect Telegram</h3>
+            <div id="phoneStep">
+                <label>Phone Number (with country code):</label>
+                <input type="text" id="telegramPhone" placeholder="+33612345678"
+                    style="width:100%; margin:10px 0; padding:5px;">
+                <br>
+                <button onclick="sendTelegramCode()">Send Verification Code</button>
+                <button onclick="closeTelegramModal()">Cancel</button>
+            </div>
+            <div id="codeStep" style="display:none;">
+                <label>Verification Code:</label>
+                <input type="text" id="telegramCode" placeholder="12345"
+                    style="width:100%; margin:10px 0; padding:5px;">
+                <br>
+                <button onclick="verifyTelegramCode()">Verify & Connect</button>
+                <button onclick="closeTelegramModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour envoyer un message Telegram -->
+    <div id="telegramSendMessageModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div
+            style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border-radius:8px; min-width:300px;">
+            <h3>Send Telegram Message</h3>
+            <label>Select Chat:</label>
+            <select id="telegramChatSelect" style="width:100%; margin:10px 0; padding:5px;">
+                <option value="">Loading...</option>
+            </select>
+            <br>
+            <label>Message:</label>
+            <textarea id="telegramMessageText" placeholder="Hello from AREA!"
+                style="width:100%; margin:10px 0; padding:5px; min-height:80px;"></textarea>
+            <br>
+            <button onclick="submitTelegramMessage()">Send</button>
+            <button onclick="closeTelegramSendMessageModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Modal pour envoyer un message de groupe Telegram -->
+    <div id="telegramSendGroupMessageModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div
+            style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border-radius:8px; min-width:300px;">
+            <h3>Send Telegram Group Message</h3>
+            <label>Select Group:</label>
+            <select id="telegramGroupSelect" style="width:100%; margin:10px 0; padding:5px;">
+                <option value="">Loading...</option>
+            </select>
+            <br>
+            <label>Message:</label>
+            <textarea id="telegramGroupMessageText" placeholder="Message from AREA"
+                style="width:100%; margin:10px 0; padding:5px; min-height:80px;"></textarea>
+            <br>
+            <button onclick="submitTelegramGroupMessage()">Send</button>
+            <button onclick="closeTelegramSendGroupMessageModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Modal pour envoyer un message Bot privé -->
+    <div id="telegramSendBotMessageModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div
+            style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border-radius:8px; min-width:300px;">
+            <h3>Send Bot Message (Private)</h3>
+            <label>Select Chat:</label>
+            <select id="telegramBotChatSelect" style="width:100%; margin:10px 0; padding:5px;">
+                <option value="">Loading...</option>
+            </select>
+            <br>
+            <label>Message:</label>
+            <textarea id="telegramBotMessageText" placeholder="Hello from AREA Bot!"
+                style="width:100%; margin:10px 0; padding:5px; min-height:80px;"></textarea>
+            <br>
+            <button onclick="submitTelegramBotMessage()">Send</button>
+            <button onclick="closeTelegramSendBotMessageModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Modal pour envoyer un message Bot groupe -->
+    <div id="telegramSendBotGroupMessageModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div
+            style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border-radius:8px; min-width:300px;">
+            <h3>Send Bot Message (Group)</h3>
+            <label>Select Group:</label>
+            <select id="telegramBotGroupSelect" style="width:100%; margin:10px 0; padding:5px;">
+                <option value="">Loading...</option>
+            </select>
+            <br>
+            <label>Message:</label>
+            <textarea id="telegramBotGroupMessageText" placeholder="Message from AREA Bot"
+                style="width:100%; margin:10px 0; padding:5px; min-height:80px;"></textarea>
+            <br>
+            <button onclick="submitTelegramBotGroupMessage()">Send</button>
+            <button onclick="closeTelegramSendBotGroupMessageModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Sortie des résultats -->
+    <div class="info">
+        <h3>Results :</h3>
+        <pre id="output"></pre>
+    </div>
+
+    <!-- ----------- TELEGRAM ACTIONS ----------- -->
+    <h3>Telegram Actions</h3>
+    <button onclick="telegramReceiveMessage()">Check if message received</button>
+    <button onclick="telegramPhotoReceived()">Check if photo received</button>
+
+    <!-- ----------- TELEGRAM REACTIONS ----------- -->
+    <h3>Telegram Reactions</h3>
+    <button onclick="telegramSendMessage()">Send message (User)</button>
+    <button onclick="telegramSendGroupMessage()">Send group message (User)</button>
+    <button onclick="telegramSendBotMessage()">Receive message (Bot)</button>
+    <button onclick="telegramSendBotGroupMessage()">Receive group message (Bot)</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        });
+
+        // ------------------- Auth -------------------
+        async function login() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            if (!email || !password) {
+                showOutput("Please fill in all fields");
+                return;
+            }
+
+            try {
+                const res = await fetch("/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await res.json();
+                if (res.ok) {
+                    localStorage.setItem('auth_token', result.token);
+                    showOutput("✅ Successful login\n" + JSON.stringify(result, null, 2));
+                } else showOutput("❌ /auth/login : " + result.error);
+            } catch (error) { showOutput("❌ Error Connexion: " + error.message); }
+        }
+
+        async function signup() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const full_name = document.getElementById("full_name").value;
+            const avatar_url = `https://ui-avatars.com/api/?name=${encodeURIComponent(full_name)}&background=random`;
+
+            if (!email || !password || !full_name) {
+                showOutput("Please fill in all fields");
+                return;
+            }
+
+            try {
+                const res = await fetch("/auth/signup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password, full_name, avatar_url })
+                });
+
+                const result = await res.json();
+                if (res.ok) showOutput("✅ Successful signup!\n" + JSON.stringify(result, null, 2));
+                else showOutput("❌ /auth/signup : " + result.error);
+            } catch (error) { showOutput("❌ Error Inscription: " + error.message); }
+        }
+
+
+        // ------------------- OAuth -------------------
+        async function github() { window.location.href = "/auth/github"; }
+        async function spotify() { window.location.href = "/spotify/login"; }
+        async function youtubeLogin() { window.location.href = "/youtube/login"; }
+
+
+        // ------------------- Spotify -------------------
+        async function spotifyMe() {
+            try {
+                const res = await fetch("/spotify/me");
+                const result = await res.json();
+
+                if (res.ok) showOutput("✅ Spotify User Info:\n" + JSON.stringify(result, null, 2));
+                else showOutput("❌ /spotify/me : " + result.error);
+            } catch (error) { showOutput("❌ Error: " + error.message); }
+        }
+
+        async function getCurrentlyPlaying() {
+            try {
+                const res = await fetch("/spotify/currently-playing");
+                const result = await res.json();
+
+                if (res.ok) {
+                    if (result.message) {
+                        showOutput("🎵 " + result.message);
+                    } else {
+                        const htmlContent = `
+${result.album_image ? `<img src="${result.album_image}" style="width: 120px; height: 120px; border-radius: 4px;"/>` : ''}
+is playing  :   ${result.is_playing ? 'Now Playing' : 'Paused'}
+track name  :   ${result.track_name}
+artist      :   ${result.artist}
+album       :   ${result.album}
+Progress    :   ${result.progress_ms} / ${result.duration_ms}
+                        `;
+                        showOutputHTML(htmlContent);
+                    }
+                } else {
+                    showOutput("❌ /spotify/currently-playing : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+        async function skipNext() {
+            try {
+                const res = await fetch("/spotify/skip-next", { method: "POST" });
+                const result = await res.json();
+
+                if (res.ok) showOutput("✅ " + result.message);
+                else showOutput("❌ /spotify/skip-next : " + (result.error || "Erreur inconnue"));
+            } catch (error) {
+                showOutput("❌ Erreur: " + error.message);
+            }
+        }
+
+        async function disconnect() {
+            try {
+                const res = await fetch("/spotify/disconnect", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include"
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ Spotify deconnected");
+                } else showOutput("❌ /spotify/disconnect : " + result.error);
+            } catch (error) { showOutput("❌ " + error.message); }
+        }
+
+        // ------------------- YouTube -------------------
+        async function youtubeProfile() {
+            try {
+                const res = await fetch("/youtube/profile");
+                const result = await res.json();
+
+                if (res.ok) showOutput("✅ YouTube Profile:\n" + JSON.stringify(result, null, 2));
+                else showOutput("❌ /youtube/profile : " + result.error);
+            } catch (error) { showOutput("❌ Error: " + error.message); }
+        }
+
+        async function youtubeLogout() {
+            try {
+                const res = await fetch("/youtube/logout", {
+                    method: "GET",
+                    credentials: "include"
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ YouTube disconnected");
+                } else showOutput("❌ /youtube/logout : " + result.error);
+            } catch (error) { showOutput("❌ " + error.message); }
+        }
+
+        // ------------------- Weather -------------------
+        async function getWeather() {
+            try {
+                const res = await fetch("/weather/marseille");
+                const result = await res.json();
+                if (res.ok) showOutput("✅ Weather Info:\n" + JSON.stringify(result, null, 2));
+                else showOutput("❌ /weather/marseille : " + result.error);
+            } catch (error) { showOutput("❌ Error: " + error.message); }
+        }
+
+        // ------------------- Workflows -------------------
+        async function listAllWorkflows() {
+            try {
+                const res = await fetch("/workflows/list-all");
+                const result = await res.json();
+
+                if (res.ok) showOutput("✅ Workflows:\n" + JSON.stringify(result, null, 2));
+                else showOutput("❌ /workflows/list-all : " + result.error);
+            } catch (error) { showOutput("❌ Error: " + error.message); }
+        }
+
+        // ------------------- Timer -------------------
+        async function createTimer() {
+            const modal = document.getElementById("timerModal");
+            modal.style.display = "block";
+
+            try {
+                const res = await fetch("/timer/available-workflows");
+                const result = await res.json();
+
+                const select = document.getElementById("timerWorkflowSelect");
+                select.innerHTML = '<option value="">-- Select a workflow --</option>';
+
+                if (res.ok && result.workflows) {
+                    result.workflows.forEach(wf => {
+                        const option = document.createElement("option");
+                        option.value = wf.id;
+                        option.textContent = wf.name + (wf.description ? " - " + wf.description : "");
+                        select.appendChild(option);
+                    });
+                } else {
+                    showOutput("❌ Failed to load workflows: " + (result.error || "Unknown error"));
+                }
+            } catch (error) {
+                showOutput("❌ Error loading workflows: " + error.message);
+            }
+        }
+
+        function closeTimerModal() {
+            document.getElementById("timerModal").style.display = "none";
+        }
+
+        async function submitTimer() {
+            const workflowId = document.getElementById("timerWorkflowSelect").value;
+            const hour = parseInt(document.getElementById("timerHour").value);
+            const minute = parseInt(document.getElementById("timerMinute").value);
+
+            if (!workflowId) {
+                showOutput("❌ Please select a workflow");
+                return;
+            }
+
+            if (isNaN(hour) || hour < 0 || hour > 23) {
+                showOutput("❌ Hour must be between 0 and 23");
+                return;
+            }
+
+            if (isNaN(minute) || minute < 0 || minute > 59) {
+                showOutput("❌ Minute must be between 0 and 59");
+                return;
+            }
+
+            try {
+                const res = await fetch("/timer/set-timer", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        workflow_id: parseInt(workflowId),
+                        hour: hour,
+                        minute: minute
+                    })
+                });
+
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ Timer created successfully!\nTarget time: " + result.target_time);
+                    closeTimerModal();
+                } else {
+                    showOutput("❌ Failed to create timer: " + (result.error || "Unknown error"));
+                }
+            } catch (error) {
+                showOutput("❌ Error creating timer: " + error.message);
+            }
+        }
+
+        // ------------------- User -------------------
+        async function me() {
+            try {
+                const res = await fetch("/auth/me");
+                const result = await res.json();
+
+                if (res.ok) showOutput("✅ User Info:\n" + JSON.stringify(result, null, 2));
+                else showOutput("❌ /auth/me : " + result.error);
+            } catch (error) { showOutput("❌ Error: " + error.message); }
+        }
+
+        async function test() {
+            try {
+                const res = await fetch("/database/services", {
+                    method: "GET",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include"
+                });
+                const result = await res.json();
+
+                if (res.ok) showOutput("✅ Test:\n" + JSON.stringify(result, null, 2));
+                else showOutput("❌ /database/services : " + result.error);
+            } catch (error) { showOutput("❌ Error: " + error.message); }
+        }
+
+        async function logout() {
+            try {
+                const res = await fetch("/auth/logout", {
+                    method: "POST",
+                    credentials: "include"
+                });
+                const result = await res.json();
+                showOutput("🔒 " + result.message);
+                localStorage.removeItem('auth_token');
+            } catch (error) {
+                showOutput("❌ /auth/logout : " + error.message);
+            }
+        }
+
+        // ------------------- Telegram -------------------
+        function connectTelegram() {
+            document.getElementById("telegramModal").style.display = "block";
+            document.getElementById("phoneStep").style.display = "block";
+            document.getElementById("codeStep").style.display = "none";
+        }
+
+        function closeTelegramModal() {
+            document.getElementById("telegramModal").style.display = "none";
+            document.getElementById("telegramPhone").value = "";
+            document.getElementById("telegramCode").value = "";
+        }
+
+        async function sendTelegramCode() {
+            const phone = document.getElementById("telegramPhone").value;
+
+            if (!phone) {
+                showOutput("❌ Please enter your phone number");
+                return;
+            }
+
+            try {
+                const res = await fetch("/telegram/send-code", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ phone: phone })
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ Verification code sent to " + phone);
+                    document.getElementById("phoneStep").style.display = "none";
+                    document.getElementById("codeStep").style.display = "block";
+                } else {
+                    showOutput("❌ /telegram/send-code : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+        async function verifyTelegramCode() {
+            const phone = document.getElementById("telegramPhone").value;
+            const code = document.getElementById("telegramCode").value;
+
+            if (!code) {
+                showOutput("❌ Please enter the verification code");
+                return;
+            }
+
+            try {
+                const res = await fetch("/telegram/verify-code", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ phone: phone, code: code })
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ Telegram connected successfully!\n" + JSON.stringify(result.user, null, 2));
+                    closeTelegramModal();
+                } else {
+                    showOutput("❌ /telegram/verify-code : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+        async function telegramMe() {
+            try {
+                const res = await fetch("/telegram/me");
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ Telegram User Info:\n" + JSON.stringify(result, null, 2));
+                } else {
+                    showOutput("❌ /telegram/me : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+        // ------------------- Output -------------------
+        function showOutput(message) {
+            document.getElementById("output").textContent = message;
+        }
+
+        function showOutputHTML(content) {
+            document.getElementById("output").innerHTML = content;
+        }
+
+        // ------------------- Telegram Reactions (Keep existing) -------------------
+        async function telegramSendMessage() {
+            const modal = document.getElementById("telegramSendMessageModal");
+            modal.style.display = "block";
+
+            try {
+                const res = await fetch("/telegram/get-chats", {
+                    method: "GET",
+                    credentials: "include"
+                });
+                const result = await res.json();
+
+                const select = document.getElementById("telegramChatSelect");
+                select.innerHTML = '<option value="">-- Select a chat --</option>';
+
+                if (res.ok && result.chats) {
+                    result.chats.forEach(chat => {
+                        const option = document.createElement("option");
+                        option.value = chat.id;
+                        option.textContent = `${chat.name} (${chat.type})`;
+                        select.appendChild(option);
+                    });
+                } else {
+                    showOutput("❌ Failed to load chats: " + (result.error || "Unknown error"));
+                }
+            } catch (error) {
+                showOutput("❌ Error loading chats: " + error.message);
+            }
+        }
+
+        function closeTelegramSendMessageModal() {
+            document.getElementById("telegramSendMessageModal").style.display = "none";
+        }
+
+        async function submitTelegramMessage() {
+            const chatId = document.getElementById("telegramChatSelect").value;
+            const messageText = document.getElementById("telegramMessageText").value;
+
+            if (!chatId) {
+                showOutput("❌ Please select a chat");
+                return;
+            }
+
+            if (!messageText) {
+                showOutput("❌ Message text is required");
+                return;
+            }
+
+            try {
+                const res = await fetch("/telegram/send-message", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        message_text: messageText
+                    })
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ Telegram Message Sent:\n" + JSON.stringify(result, null, 2));
+                    closeTelegramSendMessageModal();
+                } else {
+                    showOutput("❌ /telegram/send-message : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+        async function telegramSendGroupMessage() {
+            const modal = document.getElementById("telegramSendGroupMessageModal");
+            modal.style.display = "block";
+
+            try {
+                const res = await fetch("/telegram/get-groups", {
+                    method: "GET",
+                    credentials: "include"
+                });
+                const result = await res.json();
+
+                const select = document.getElementById("telegramGroupSelect");
+                select.innerHTML = '<option value="">-- Select a group --</option>';
+
+                if (res.ok && result.groups) {
+                    result.groups.forEach(group => {
+                        const option = document.createElement("option");
+                        option.value = group.id;
+                        option.textContent = `${group.name} (${group.type})`;
+                        select.appendChild(option);
+                    });
+                } else {
+                    showOutput("❌ Failed to load groups: " + (result.error || "Unknown error"));
+                }
+            } catch (error) {
+                showOutput("❌ Error loading groups: " + error.message);
+            }
+        }
+
+        function closeTelegramSendGroupMessageModal() {
+            document.getElementById("telegramSendGroupMessageModal").style.display = "none";
+        }
+
+        async function submitTelegramGroupMessage() {
+            const groupId = document.getElementById("telegramGroupSelect").value;
+            const messageText = document.getElementById("telegramGroupMessageText").value;
+
+            if (!groupId) {
+                showOutput("❌ Please select a group");
+                return;
+            }
+
+            if (!messageText) {
+                showOutput("❌ Message text is required");
+                return;
+            }
+
+            try {
+                const res = await fetch("/telegram/send-group-message", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        group_id: groupId,
+                        message_text: messageText
+                    })
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ Telegram Group Message Sent:\n" + JSON.stringify(result, null, 2));
+                    closeTelegramSendGroupMessageModal();
+                } else {
+                    showOutput("❌ /telegram/send-group-message : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+        // ------------------- Telegram Bot Reactions -------------------
+        async function telegramSendBotMessage() {
+            const modal = document.getElementById("telegramSendBotMessageModal");
+            modal.style.display = "block";
+
+            try {
+                const res = await fetch("/telegram/get-bot-chats", {
+                    method: "GET",
+                    credentials: "include"
+                });
+                const result = await res.json();
+
+                const select = document.getElementById("telegramBotChatSelect");
+                select.innerHTML = '<option value="">-- Select a chat --</option>';
+
+                if (res.ok && result.chats) {
+                    result.chats.forEach(chat => {
+                        const option = document.createElement("option");
+                        option.value = chat.id;
+                        option.textContent = `${chat.name} (${chat.type})`;
+                        select.appendChild(option);
+                    });
+                } else {
+                    showOutput("❌ Failed to load bot chats: " + (result.error || "Unknown error"));
+                }
+            } catch (error) {
+                showOutput("❌ Error loading bot chats: " + error.message);
+            }
+        }
+
+        function closeTelegramSendBotMessageModal() {
+            document.getElementById("telegramSendBotMessageModal").style.display = "none";
+        }
+
+        async function submitTelegramBotMessage() {
+            const chatId = document.getElementById("telegramBotChatSelect").value;
+            const messageText = document.getElementById("telegramBotMessageText").value;
+
+            if (!chatId) {
+                showOutput("❌ Please select a chat");
+                return;
+            }
+
+            if (!messageText) {
+                showOutput("❌ Message text is required");
+                return;
+            }
+
+            try {
+                const res = await fetch("/telegram/receive-message-bot", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        message_text: messageText
+                    })
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ Bot Message Sent:\n" + JSON.stringify(result, null, 2));
+                    closeTelegramSendBotMessageModal();
+                } else {
+                    showOutput("❌ /telegram/receive-message-bot : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+        async function telegramSendBotGroupMessage() {
+            const modal = document.getElementById("telegramSendBotGroupMessageModal");
+            modal.style.display = "block";
+
+            try {
+                const res = await fetch("/telegram/get-bot-groups", {
+                    method: "GET",
+                    credentials: "include"
+                });
+                const result = await res.json();
+
+                const select = document.getElementById("telegramBotGroupSelect");
+                select.innerHTML = '<option value="">-- Select a group --</option>';
+
+                if (res.ok && result.groups) {
+                    result.groups.forEach(group => {
+                        const option = document.createElement("option");
+                        option.value = group.id;
+                        option.textContent = `${group.name} (${group.type})`;
+                        select.appendChild(option);
+                    });
+                } else {
+                    showOutput("❌ Failed to load bot groups: " + (result.error || "Unknown error"));
+                }
+            } catch (error) {
+                showOutput("❌ Error loading bot groups: " + error.message);
+            }
+        }
+
+        function closeTelegramSendBotGroupMessageModal() {
+            document.getElementById("telegramSendBotGroupMessageModal").style.display = "none";
+        }
+
+        async function submitTelegramBotGroupMessage() {
+            const groupId = document.getElementById("telegramBotGroupSelect").value;
+            const messageText = document.getElementById("telegramBotGroupMessageText").value;
+
+            if (!groupId) {
+                showOutput("❌ Please select a group");
+                return;
+            }
+
+            if (!messageText) {
+                showOutput("❌ Message text is required");
+                return;
+            }
+
+            try {
+                const res = await fetch("/telegram/receive-group-message-bot", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        group_id: groupId,
+                        message_text: messageText
+                    })
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    showOutput("✅ Bot Group Message Sent:\n" + JSON.stringify(result, null, 2));
+                    closeTelegramSendBotGroupMessageModal();
+                } else {
+                    showOutput("❌ /telegram/receive-group-message-bot : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+        // ------------------- Telegram Actions -------------------
+        async function telegramReceiveMessage() {
+            try {
+                const res = await fetch("/telegram/receive-message", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include"
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    if (result.success && result.messages && result.messages.length > 0) {
+                        let output = `✅ ${result.message}\n\n`;
+                        result.messages.forEach((msg, index) => {
+                            output += `Message ${index + 1}:\n`;
+                            output += `  Chat: ${msg.chat_name} (${msg.chat_type})\n`;
+                            output += `  Message: ${msg.message}\n`;
+                            output += `  Time: ${new Date(msg.date * 1000).toLocaleString()}\n\n`;
+                        });
+                        showOutput(output);
+                    } else {
+                        showOutput(`ℹ️ ${result.message || "No new messages"}`);
+                    }
+                } else {
+                    showOutput("❌ /telegram/receive-message : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+        async function telegramPhotoReceived() {
+            try {
+                const res = await fetch("/telegram/receive-photo", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include"
+                });
+                const result = await res.json();
+
+                if (res.ok) {
+                    if (result.success && result.photos && result.photos.length > 0) {
+                        let output = `✅ ${result.message}\n\n`;
+                        result.photos.forEach((photo, index) => {
+                            output += `Photo ${index + 1}:\n`;
+                            output += `  Chat: ${photo.chat_name} (${photo.chat_type})\n`;
+                            output += `  Caption: ${photo.caption || "No caption"}\n`;
+                            output += `  Time: ${new Date(photo.date * 1000).toLocaleString()}\n\n`;
+                        });
+                        showOutput(output);
+                    } else {
+                        showOutput(`ℹ️ ${result.message || "No new photos"}`);
+                    }
+                } else {
+                    showOutput("❌ /telegram/receive-photo : " + result.error);
+                }
+            } catch (error) {
+                showOutput("❌ Error: " + error.message);
+            }
+        }
+
+    </script>
+</body>
+
+</html>

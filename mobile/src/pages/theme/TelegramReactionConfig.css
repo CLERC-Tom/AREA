@@ -1,0 +1,329 @@
+/*
+** EPITECH PROJECT, 2025
+** AREA
+** File description:
+** TelegramReactionConfig.css
+*/
+
+@import './variable.css';
+
+/* === Page Container === */
+.telegram-config-page {
+  padding: 32px 20px 140px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* === Card Container === */
+.telegram-config-card {
+  background: white;
+  border-radius: 24px;
+  padding: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: slideInUp 0.4s ease-out;
+}
+
+/* === Card Header === */
+.telegram-config-header {
+  background: linear-gradient(135deg, #0088cc, #00aced);
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.telegram-config-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.telegram-config-title {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* === Card Body === */
+.telegram-config-body {
+  padding: 32px;
+}
+
+/* === Info Section === */
+.telegram-info-section {
+  background: rgba(4, 12, 15, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 32px;
+}
+
+.telegram-info-item {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+  line-height: 1.6;
+}
+
+.telegram-info-item:last-child {
+  margin-bottom: 0;
+}
+
+.telegram-info-label {
+  font-weight: 700;
+  color: #0088cc;
+  margin-right: 8px;
+}
+
+.telegram-info-value {
+  color: var(--primary-dark);
+}
+
+/* === Form Section === */
+.telegram-form {
+  margin-top: 24px;
+}
+
+.telegram-form-group {
+  margin-bottom: 24px;
+}
+
+.telegram-form-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+
+/* === Selected Chat Info === */
+.telegram-selected-chat {
+  border-radius: 12px;
+  padding: 16px;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideInLeft 0.3s ease-out;
+}
+
+.telegram-check-icon {
+  font-size: 1.5rem;
+  color: #4caf50;
+  flex-shrink: 0;
+}
+
+.telegram-selected-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+  margin: 0;
+}
+
+.telegram-selected-name {
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+/* === Action Buttons === */
+.telegram-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.telegram-btn {
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.telegram-btn-primary {
+  background: linear-gradient(135deg, #0088cc, #00aced);
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 136, 204, 0.3);
+}
+
+.telegram-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 136, 204, 0.4);
+}
+
+.telegram-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.telegram-btn-primary:disabled {
+  background: rgba(158, 158, 158, 0.3);
+  color: rgba(93, 64, 55, 0.5);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.telegram-btn-loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.telegram-btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/* === IonSelect Styles === */
+.telegram-form-group ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  --color: var(--primary-dark);
+  margin-bottom: 16px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.telegram-form-group ion-item ion-label {
+  --color: var(--primary-dark);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.telegram-form-group ion-select {
+  --placeholder-color: rgba(93, 64, 55, 0.6);
+  --color: var(--primary-dark);
+  font-size: 1rem;
+}
+
+.telegram-form-group ion-select::part(text) {
+  color: var(--primary-dark);
+  font-weight: 500;
+}
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(10px, 10px) rotate(5deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .telegram-config-page {
+    padding: 20px 15px 140px;
+  }
+
+  .telegram-config-header {
+    padding: 24px;
+  }
+
+  .telegram-config-title {
+    font-size: 1.5rem;
+  }
+
+  .telegram-config-body {
+    padding: 24px;
+  }
+
+  .telegram-info-section {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .telegram-config-page {
+    padding: 16px 10px 140px;
+  }
+
+  .telegram-config-header {
+    padding: 20px;
+  }
+
+  .telegram-config-title {
+    font-size: 1.3rem;
+    gap: 8px;
+  }
+
+  .telegram-config-body {
+    padding: 20px;
+  }
+
+  .telegram-info-section {
+    padding: 14px;
+  }
+
+  .telegram-info-item {
+    font-size: 0.9rem;
+  }
+
+  .telegram-btn {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+  }
+}

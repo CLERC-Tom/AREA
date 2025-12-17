@@ -1,0 +1,151 @@
+/*
+** EPITECH PROJECT, 2025
+** AREA
+** File description:
+** DiscordChannelConfig.css
+*/
+
+/* Utilise les variables et styles globaux de variable.css */
+@import './variable.css';
+
+.discord-config-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.config-info-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(93, 64, 55, 0.1);
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.info-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.info-content {
+  flex: 1;
+}
+
+.info-content h3 {
+  color: var(--primary-dark);
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.info-content ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--primary-dark);
+  line-height: 1.6;
+}
+
+.info-content ol li {
+  margin-bottom: 8px;
+}
+
+.form-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(93, 64, 55, 0.1);
+}
+
+.form-item {
+  --background: transparent;
+  --color: var(--primary-dark);
+  --border-color: rgba(93, 64, 55, 0.2);
+  --border-radius: 12px;
+  --padding-start: 0;
+  --padding-end: 0;
+  margin-bottom: 25px;
+  border: none;
+}
+
+.form-item ion-label {
+  color: var(--primary-dark);
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.workflow-input {
+  --background: rgba(255, 255, 255, 0.8);
+  --color: var(--primary-dark);
+  --placeholder-color: rgba(93, 64, 55, 0.6);
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(93, 64, 55, 0.2);
+  font-size: 16px;
+  margin-top: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.workflow-input:focus-within {
+  border-color: var(--primary-dark);
+  box-shadow: 0 0 0 2px rgba(93, 64, 55, 0.1);
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+@media (max-width: 768px) {
+  .discord-config-container {
+    padding: 0 15px;
+  }
+  
+  .config-info-card {
+    padding: 15px;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .info-content ol {
+    text-align: left;
+  }
+  
+  .form-container {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .discord-config-container {
+    padding: 0 10px;
+  }
+  
+  .config-info-card {
+    margin-bottom: 20px;
+    padding: 12px;
+  }
+  
+  .info-content h3 {
+    font-size: 1rem;
+  }
+  
+  .form-container {
+    padding: 15px 10px;
+  }
+
+}
