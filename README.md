@@ -1,9 +1,5 @@
 # AREA - Action-REAction Platform
 
-[![BACKEND](https://github.com/EpitechPGE3-2025/G-DEV-500-MAR-5-1-area-1/actions/workflows/backend.yml/badge.svg)](https://github.com/EpitechPGE3-2025/G-DEV-500-MAR-5-1-area-1/actions/workflows/backend.yml)
-[![FRONTEND](https://github.com/EpitechPGE3-2025/G-DEV-500-MAR-5-1-area-1/actions/workflows/frontend.yml/badge.svg)](https://github.com/EpitechPGE3-2025/G-DEV-500-MAR-5-1-area-1/actions/workflows/frontend.yml)
-[![AREA](https://github.com/EpitechPGE3-2025/G-DEV-500-MAR-5-1-area-1/actions/workflows/area.yml/badge.svg)](https://github.com/EpitechPGE3-2025/G-DEV-500-MAR-5-1-area-1/actions/workflows/area.yml)
-
 ## 📋 Table of Contents
 
 - [Overview](#overview)
